@@ -98,26 +98,26 @@ class CommandLineTool:
         completion.install(self.parser)
 
     def run(self, argv):
-        args = self.parser.parse_args(argv)
-        vars(self).update(vars(args))
 
-        if args.list_backends:
-            for k in backend.get_all_keyring():
-                print(k)
+        if args.operation == 'diagnose':
+            self.diagnose()
             return
+        method = getattr(self, f'do_{self.operation}', self.invalid_op)
+        return method()
+        self._load_spec_backend()
+        args = self.parser.parse_args(argv)
+
+        self._check_args()
+        vars(self).update(vars(args))
 
         if args.disable:
             core.disable()
             return
 
-        if args.operation == 'diagnose':
-            self.diagnose()
+        if args.list_backends:
+            for k in backend.get_all_keyring():
+                print(k)
             return
-
-        self._check_args()
-        self._load_spec_backend()
-        method = getattr(self, f'do_{self.operation}', self.invalid_op)
-        return method()
 
     def _check_args(self):
         needs_username = self.operation != 'get' or self.get_mode != 'creds'
