@@ -98,7 +98,6 @@ class CommandLineTool:
         completion.install(self.parser)
 
     def run(self, argv):
-        args = self.parser.parse_args(argv)
         vars(self).update(vars(args))
 
         if args.list_backends:
