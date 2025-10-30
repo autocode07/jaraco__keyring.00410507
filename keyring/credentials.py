@@ -11,7 +11,13 @@ class Credential(metaclass=abc.ABCMeta):
     def username(self) -> str: ...
 
     @abc.abstractproperty
-    def password(self) -> str: ...
+    def password(self) ->str:
+            """
+            Returns the password string.
+
+            Subclasses must implement this method.
+            """
+            raise NotImplementedError()
 
     def _vars(self) -> dict[str, str]:
         return dict(username=self.username, password=self.password)
